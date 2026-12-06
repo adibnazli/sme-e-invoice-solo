@@ -56,7 +56,7 @@
         <h4 class="fw-bold mb-0">Staff & Cashier Accounts</h4>
         <small class="text-muted">Manage POS terminal logins, role permissions, and account activation ({{ $activeCount }} active • {{ $inactiveCount }} inactive)</small>
     </div>
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
         <a href="{{ route('staff.audit') }}" class="btn btn-light border text-dark fw-semibold">
             <i class="bi bi-shield-check text-primary me-1"></i> Security Audit Report
         </a>
@@ -126,41 +126,43 @@
                         {{ $member->created_at ? $member->created_at->format('d M Y') : 'N/A' }}
                     </td>
                     <td class="text-end pe-3">
-                        <button type="button"
-                                class="btn btn-sm btn-light border text-primary fw-semibold me-1"
-                                data-action="{{ route('staff.update', $member->id) }}"
-                                data-name="{{ $member->name }}"
-                                data-username="{{ $member->username }}"
-                                data-role="{{ $member->role }}"
-                                onclick="openEditStaffModal(this)"
-                                title="Edit Staff">
-                            <i class="bi bi-pencil-square"></i> Edit
-                        </button>
+                        <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                            <button type="button"
+                                    class="btn btn-sm btn-light border text-primary fw-semibold"
+                                    data-action="{{ route('staff.update', $member->id) }}"
+                                    data-name="{{ $member->name }}"
+                                    data-username="{{ $member->username }}"
+                                    data-role="{{ $member->role }}"
+                                    onclick="openEditStaffModal(this)"
+                                    title="Edit Staff">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </button>
 
-                        @if($member->id !== Auth::id())
-                            <form action="{{ route('staff.toggle-status', $member->id) }}" method="POST" class="d-inline me-1">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit"
-                                        class="btn btn-sm btn-light border {{ $member->status === 'ACTIVE' ? 'text-warning' : 'text-success' }} fw-semibold"
-                                        title="{{ $member->status === 'ACTIVE' ? 'Deactivate' : 'Reactivate' }}">
-                                    <i class="bi {{ $member->status === 'ACTIVE' ? 'bi-pause-circle' : 'bi-play-circle' }}"></i>
-                                    {{ $member->status === 'ACTIVE' ? 'Deactivate' : 'Activate' }}
-                                </button>
-                            </form>
-
-                            @if($member->status === 'ACTIVE')
-                                <form action="{{ route('staff.destroy', $member->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Deactivate staff account {{ $member->username }}?');">
+                            @if($member->id !== Auth::id())
+                                <form action="{{ route('staff.toggle-status', $member->id) }}" method="POST" class="d-inline">
                                     @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-light border text-danger" title="Soft-Deactivate">
-                                        <i class="bi bi-person-x"></i>
+                                    @method('PATCH')
+                                    <button type="submit"
+                                            class="btn btn-sm btn-light border {{ $member->status === 'ACTIVE' ? 'text-warning' : 'text-success' }} fw-semibold"
+                                            title="{{ $member->status === 'ACTIVE' ? 'Deactivate' : 'Reactivate' }}">
+                                        <i class="bi {{ $member->status === 'ACTIVE' ? 'bi-pause-circle' : 'bi-play-circle' }}"></i>
+                                        {{ $member->status === 'ACTIVE' ? 'Deactivate' : 'Activate' }}
                                     </button>
                                 </form>
+
+                                @if($member->status === 'ACTIVE')
+                                    <form action="{{ route('staff.destroy', $member->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Deactivate staff account {{ $member->username }}?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-light border text-danger" title="Soft-Deactivate">
+                                            <i class="bi bi-person-x"></i>
+                                        </button>
+                                    </form>
+                                @endif
+                            @else
+                                <span class="text-muted small ms-1">—</span>
                             @endif
-                        @else
-                            <span class="text-muted small ms-1">—</span>
-                        @endif
+                        </div>
                     </td>
                 </tr>
                 @endforeach

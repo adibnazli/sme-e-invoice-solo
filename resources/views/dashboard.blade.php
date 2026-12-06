@@ -206,6 +206,8 @@
         border: 1px solid #EEF2F6;
         box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
         padding: 1.4rem 1.5rem;
+        min-width: 0;
+        overflow: hidden;
     }
 
     .chart-pill-badge {
@@ -356,12 +358,12 @@
 @endif
 
 <!-- Top Search & Quick Action Pill Bar -->
-<div class="top-pill-bar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-    <div class="d-flex align-items-center gap-2 flex-grow-1">
+<div class="top-pill-bar d-flex flex-wrap align-items-center justify-content-between gap-2 gap-md-3 mb-3">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="min-width: 200px;">
         <i class="bi bi-search text-muted"></i>
         <input type="text" class="search-clean-input" placeholder="Search invoices, SKU, or contractor accounts..." onkeypress="if(event.key === 'Enter') window.location.href='{{ route('orders.index') }}?search=' + this.value">
     </div>
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
         <a href="{{ route('pos') }}" class="btn btn-sm btn-light border fw-semibold text-dark">
             <i class="bi bi-bag-check text-primary me-1"></i> Open POS
         </a>
@@ -459,7 +461,7 @@
 
 <!-- 4 Clean KPI Cards (LHDN-Accurate Hardware Store Metrics) -->
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <div class="soft-kpi-card">
             <div class="soft-kpi-icon">
                 <i class="bi bi-cash-stack"></i>
@@ -472,7 +474,7 @@
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <div class="soft-kpi-card">
             <div class="soft-kpi-icon">
                 <i class="bi bi-calculator"></i>
@@ -485,7 +487,7 @@
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <div class="soft-kpi-card">
             <div class="soft-kpi-icon">
                 <i class="bi bi-graph-up-arrow"></i>
@@ -500,7 +502,7 @@
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-12 col-sm-6 col-xl-3">
         <div class="soft-kpi-card">
             <div class="soft-kpi-icon">
                 <i class="bi bi-people"></i>
@@ -546,8 +548,8 @@
                         default                            => ['bi-fuel-pump-fill', '#FEE2E2', '#DC2626'],
                     };
                 @endphp
-                <div class="clean-list-row">
-                    <div class="d-flex align-items-center gap-3">
+                <div class="clean-list-row flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
                         <div class="row-icon-soft" style="background-color: {{ $expBg }}; color: {{ $expColor }};">
                             <i class="bi {{ $expIcon }}"></i>
                         </div>
@@ -809,7 +811,7 @@
 
             <div class="row g-3">
                 <!-- E: Environmental -->
-                <div class="col-lg-4">
+                <div class="col-12 col-lg-4">
                     <div class="esg-pillar-card">
                         <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
                             <span class="fw-bold small text-success"><i class="bi bi-leaf-fill me-1"></i> E · Environmental</span>
@@ -823,13 +825,13 @@
                         </div>
 
                         <div class="row g-2 mb-2">
-                            <div class="col-6">
+                            <div class="col-12 col-sm-6">
                                 <div class="p-2 rounded-3 bg-white border">
                                     <small class="text-muted d-block" style="font-size: 0.68rem;">Printing Saved</small>
                                     <span class="fw-bold small text-primary">RM {{ number_format($esg['rm_printing_saved'], 2) }}</span>
                                 </div>
                             </div>
-                            <div class="col-6">
+                            <div class="col-12 col-sm-6">
                                 <div class="p-2 rounded-3 bg-white border">
                                     <small class="text-muted d-block" style="font-size: 0.68rem;">Paperless CO2e Avoided</small>
                                     <span class="fw-bold small text-dark">{{ number_format($esg['co2_kg_avoided'], 3) }} kg</span>
@@ -851,7 +853,7 @@
                 </div>
 
                 <!-- S: Social -->
-                <div class="col-lg-4">
+                <div class="col-12 col-lg-4">
                     <div class="esg-pillar-card">
                         <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
                             <span class="fw-bold small text-primary"><i class="bi bi-people-fill me-1"></i> S · Social</span>
@@ -878,7 +880,7 @@
                 </div>
 
                 <!-- G: Governance -->
-                <div class="col-lg-4">
+                <div class="col-12 col-lg-4">
                     <div class="esg-pillar-card">
                         <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
                             <span class="fw-bold small text-dark"><i class="bi bi-shield-lock-fill me-1 text-primary"></i> G · Governance</span>

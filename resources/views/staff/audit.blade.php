@@ -8,7 +8,7 @@
         <h4 class="fw-bold mb-0">Security & Staff Login Audit Report</h4>
         <small class="text-muted">Authentication audit trail across Owner & Cashier terminals</small>
     </div>
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
         <a href="{{ route('staff.index') }}" class="btn btn-light border text-secondary fw-semibold">
             <i class="bi bi-arrow-left me-1"></i> Staff Accounts
         </a>

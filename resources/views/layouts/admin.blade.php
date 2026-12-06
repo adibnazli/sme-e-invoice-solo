@@ -45,12 +45,12 @@
 
         /* Clean Labelled Left Sidebar */
         .app-sidebar {
-            width: 236px;
+            width: 232px;
             background-color: var(--surface-white);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 1.5rem 1rem;
+            padding: 1.35rem 0.9rem;
             flex-shrink: 0;
             border-right: 1px solid var(--border-soft);
         }
@@ -224,9 +224,9 @@
             color: #FFFFFF;
         }
 
-        @media (max-width: 767.98px) {
+        @media (max-width: 991.98px) {
             body { padding: 0; }
-            .app-shell { border-radius: 0; border: none; min-height: 100vh; }
+            .app-shell { border-radius: 0; border: none; min-height: 100vh; flex-direction: column; }
         }
     </style>
 </head>
@@ -247,8 +247,8 @@
 @endphp
 
 <div class="app-shell">
-    <!-- Consolidated Left Navigation Sidebar -->
-    <aside class="app-sidebar d-none d-md-flex d-print-none" aria-label="Primary Sidebar">
+    <!-- Consolidated Left Navigation Sidebar (Desktop >= 992px) -->
+    <aside class="app-sidebar d-none d-lg-flex d-print-none" aria-label="Primary Sidebar">
         <div>
             <a href="{{ $isOwnerUser ? route('dashboard') : route('pos') }}" class="sidebar-brand" title="SME Hardware Hub">
                 <span class="sidebar-brand-icon">
@@ -355,16 +355,19 @@
     </aside>
 
     <!-- Main Workspace -->
-    <div class="flex-grow-1 d-flex flex-column min-w-0">
-        <!-- Mobile Top Bar -->
-        <div class="d-flex d-md-none justify-content-between align-items-center bg-white p-3 border-bottom d-print-none">
-            <span class="fw-bold"><i class="bi bi-grid-fill text-primary me-2"></i>Hardware Hub</span>
-            <button class="btn btn-sm btn-light border" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" title="Open Navigation Menu">
+    <div class="flex-grow-1 d-flex flex-column min-w-0" style="overflow-x: hidden;">
+        <!-- Sticky Mobile & Tablet Top Bar (< 992px) -->
+        <div class="d-flex d-lg-none sticky-top justify-content-between align-items-center bg-white px-3 py-2 border-bottom shadow-sm d-print-none">
+            <a href="{{ $isOwnerUser ? route('dashboard') : route('pos') }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold">
+                <i class="bi bi-grid-fill text-primary"></i>
+                <span>SME Hardware Hub</span>
+            </a>
+            <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open Navigation Menu" title="Open Navigation Menu">
                 <i class="bi bi-list fs-5"></i>
             </button>
         </div>
 
-        <main class="flex-grow-1 p-3 p-lg-4">
+        <main class="flex-grow-1 p-3 p-lg-4 min-w-0" style="overflow-x: hidden;">
             @yield('content')
         </main>
     </div>
